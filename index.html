@@ -1258,8 +1258,8 @@ a.door .lbl i{text-decoration:none}
 </head>
 <body>
 
-<audio id="song" src="koma-song.mp3" loop preload="auto"></audio>
-<audio id="snore" src="koma-snore.mp3" loop preload="auto"></audio>
+<audio id="song" src="koma-song.mp3" loop preload="none"></audio>
+<audio id="snore" src="koma-snore.mp3" loop preload="none"></audio>
 <div class="reader" id="reader" aria-hidden="true">
   <div class="reader-bar"><button type="button" class="reader-x" id="reader-x">← こまやすみに もどる</button><span class="reader-note">♪ 曲は そのまま流れています</span></div>
   <iframe id="reader-f" title="こまと、まなぶ" src="about:blank"></iframe>
@@ -4099,7 +4099,8 @@ const KOMA_TOD = (function(h){
   }
   function localList(){ try{ return JSON.parse(localStorage.getItem('koma_letters')||'[]').slice().reverse(); }catch(e){ return []; } }
   async function load(){
-    const rows = await sbGet('letters?select=*&order=created_at.desc&limit=100');
+    let rows = await sbGet('letters?select=*&approved=eq.true&order=created_at.desc&limit=100');
+    if (!rows) rows = await sbGet('letters?select=*&order=created_at.desc&limit=100');
     draw(rows || localList());
   }
 
@@ -4833,6 +4834,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   if(doorBtn) doorBtn.addEventListener('click', ()=>{ setTimeout(load, 200); });
 })();
 
+</script>
+
+<script>
+(function(){var K='pv_home';var U='https://qtgoqvfqytjqwlqanyzg.supabase.co/rest/v1/counters';var H={apikey:'sb_publishable_HG1NXqA7X_6_7lUmXKoyDw_4pcR29KP',Authorization:'Bearer sb_publishable_HG1NXqA7X_6_7lUmXKoyDw_4pcR29KP'};function inc(n){fetch(U+'?name=eq.'+n+'&select=value',{headers:H}).then(function(r){return r.ok?r.json():null}).then(function(rows){if(!rows||!rows[0])return;var h={};for(var k in H)h[k]=H[k];h['Content-Type']='application/json';fetch(U+'?name=eq.'+n,{method:'PATCH',headers:h,body:JSON.stringify({value:Number(rows[0].value)+1})}).catch(function(){});}).catch(function(){});}try{if(sessionStorage.getItem('koma_'+K))return;sessionStorage.setItem('koma_'+K,'1');}catch(e){}inc('pv_total');inc(K);})();
 </script>
 </body>
 </html>

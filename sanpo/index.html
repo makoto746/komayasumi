@@ -2740,5 +2740,9 @@
       checkDraft();
     })();
     </script>
-  </body>
+  
+<script>
+(function(){var K='pv_sanpo';var U='https://qtgoqvfqytjqwlqanyzg.supabase.co/rest/v1/counters';var H={apikey:'sb_publishable_HG1NXqA7X_6_7lUmXKoyDw_4pcR29KP',Authorization:'Bearer sb_publishable_HG1NXqA7X_6_7lUmXKoyDw_4pcR29KP'};function inc(n){fetch(U+'?name=eq.'+n+'&select=value',{headers:H}).then(function(r){return r.ok?r.json():null}).then(function(rows){if(!rows||!rows[0])return;var h={};for(var k in H)h[k]=H[k];h['Content-Type']='application/json';fetch(U+'?name=eq.'+n,{method:'PATCH',headers:h,body:JSON.stringify({value:Number(rows[0].value)+1})}).catch(function(){});}).catch(function(){});}try{if(sessionStorage.getItem('koma_'+K))return;sessionStorage.setItem('koma_'+K,'1');}catch(e){}inc('pv_total');inc(K);})();
+</script>
+</body>
 </html>
