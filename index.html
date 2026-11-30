@@ -1252,6 +1252,7 @@ a.door .lbl i{text-decoration:none}
 .walk-door .mn-badge{background:var(--pero);color:#fff}
 .sanpo-quick{display:flex;align-items:center;justify-content:center;gap:.5em;margin:20px auto 4px;max-width:520px;width:calc(100% - 40px);padding:17px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;font-size:1.06rem;text-decoration:none;box-shadow:0 8px 20px rgba(36,26,20,.25)}
 .sanpo-quick small{font-weight:400;font-size:.78rem;opacity:.75}
+.sanpo-homeadd{display:block;margin:12px auto 0;padding:6px 10px;background:none;border:none;color:var(--ink-soft);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.wk-card.on .wk-ph{animation:none}}
 </style>
 </head>
@@ -1290,7 +1291,7 @@ a.door .lbl i{text-decoration:none}
   <h3>こまを、ホーム画面に</h3>
   <div class="sh-tabs"><button type="button" data-os="ios">iPhone</button><button type="button" data-os="and">Android</button></div>
   <ol id="ha-steps"></ol>
-  <p class="sh-note">ホーム画面の こまアイコンから開くと、アプリのように全画面で見られます。</p>
+  <p class="sh-note">ホーム画面の こまアイコンから開くと、アプリのように全画面で見られます。散歩記録へも、トップのボタンから すぐ行けます。</p>
   <button type="button" class="sh-x" data-sheet-x>とじる</button>
 </div></div>
 <div class="nemu" id="nemu" aria-hidden="true">
@@ -1336,6 +1337,7 @@ a.door .lbl i{text-decoration:none}
   </div>
 
   <a class="sanpo-quick" href="sanpo/">🐾 こまの散歩記録 <small>さんぽの記録帳をひらく →</small></a>
+  <button type="button" class="sanpo-homeadd" data-homeadd>📱 こまやすみを、ホーム画面に追加する（やり方）</button>
 
   <section id="now" tabindex="-1" aria-labelledby="now-heading">
     <span class="eyebrow">いま</span>
