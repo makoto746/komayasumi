@@ -78,7 +78,18 @@ footer a{color:var(--honey)}
 .snip{margin-top:8px;font-size:.84rem;line-height:1.8;color:var(--ink-soft);background:var(--paper);border-radius:10px;padding:8px 12px}
 .snip mark{background:rgba(227,166,60,.35);color:var(--ink);border-radius:3px;padding:0 2px}
 </style>
-</head>
+<style>
+.season{margin:26px 0 6px;background:var(--frame);border:2px solid var(--honey);border-radius:22px;padding:20px 22px}
+.season .s-h{font-weight:700;font-size:.8rem;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:8px}
+.season a{color:var(--ink);font-weight:700;font-size:1.05rem;text-decoration:underline;text-decoration-color:var(--honey);text-underline-offset:3px}
+.season p{font-size:.9rem;color:var(--ink-soft);margin-top:6px}
+.purpose{margin:14px 0 4px;font-size:.9rem}
+.purpose a{display:inline-block;margin:3px 4px 3px 0;background:var(--frame);border:1px solid rgba(36,26,20,.15);border-radius:999px;padding:6px 14px;color:var(--ink);font-weight:700;font-size:.82rem}
+.catnav{margin:18px 0 2px;display:grid;gap:10px}
+.catnav a{display:block;background:var(--frame);border:1px solid rgba(36,26,20,.1);border-radius:16px;padding:12px 16px;color:var(--ink)}
+.catnav .cn-t{font-family:'Kiwi Maru',serif;font-weight:700;letter-spacing:.06em}
+.catnav .cn-d{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:2px}
+</style></head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html">こまやすみ。</a><a class="back" href="index.html">← ホームへ</a></div></header>
 <main class="wrap">
@@ -99,10 +110,18 @@ footer a{color:var(--honey)}
     <button class="fchip" data-f="kimochi">きもち・こうどう<span class="c">9</span></button>
     <button class="fchip" data-f="kurashi">くらし<span class="c">9</span></button>
   </div>
-  <p class="cat-hint" id="cat-hint">気になるテーマから、どうぞ。</p>
+  <div class="season"><div class="s-h">いまの季節のおすすめ（12月）</div><a href="care-fuyu.html">フレンチブルドッグの「冬の乾燥・寒さ対策」</a><p>短毛・短頭種のフレブルは寒さと乾燥が苦手。防寒・加湿・肉球ケアを、冬本番のいまのうちに。</p></div>
+<div class="purpose">目的から探す：
+<a href="#cat-karada">具合が心配</a><a href="#cat-kimochi">気持ちが知りたい</a><a href="#cat-kurashi">毎日の暮らし</a><a href="care-bousai.html">防災の備え</a><a href="care-odekake.html">お出かけ前に</a></div>
+<div class="catnav">
+<a href="#cat-karada"><span class="cn-t">からだ・けんこう（10本）</span><span class="cn-d">季節のケア、病気のサイン、長く元気にいるために。</span></a>
+<a href="#cat-kimochi"><span class="cn-t">きもち・こうどう（9本）</span><span class="cn-d">表情や仕草から気持ちを読む、こまやすみらしい読みもの。</span></a>
+<a href="#cat-kurashi"><span class="cn-t">くらし（9本）</span><span class="cn-d">お手入れ、ごはん、散歩、お留守番。毎日の暮らしのこと。</span></a>
+</div>
+<p class="cat-hint" id="cat-hint">気になるテーマから、どうぞ。</p>
 
   <div class="cards" id="cards">
-    <a class="card" data-cat="karada" href="care-natsu.html">
+    <a class="card" id="cat-karada" data-cat="karada" href="care-natsu.html">
       <span class="thumb"><img src="img/dp_tongue.webp" alt="" loading="lazy" style="object-position:50% 3%"></span>
       <div class="body">
         <span class="tag">いちばん大事</span>
@@ -192,7 +211,7 @@ footer a{color:var(--honey)}
         <span class="go">読む →</span>
       </div>
     </a>
-    <a class="card" data-cat="kimochi" href="care-sukinshippu.html">
+    <a class="card" id="cat-kimochi" data-cat="kimochi" href="care-sukinshippu.html">
       <span class="thumb"><img src="img/hero.webp" alt="" loading="lazy" style="object-position:50% 30%"></span>
       <div class="body">
         <span class="tag">あたらしい記事</span>
@@ -273,7 +292,7 @@ footer a{color:var(--honey)}
         <span class="go">読む →</span>
       </div>
     </a>
-    <a class="card" data-cat="kurashi" href="care-ofuro.html">
+    <a class="card" id="cat-kurashi" data-cat="kurashi" href="care-ofuro.html">
       <span class="thumb"><img src="img/m_pinkblanket.webp" alt="" loading="lazy" style="object-position:40% 50%"></span>
       <div class="body">
         <span class="tag">くらし・おせわ</span>
