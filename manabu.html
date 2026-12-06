@@ -47,6 +47,7 @@ h1{font-family:'Kiwi Maru',serif;font-weight:500;font-size:clamp(1.7rem,6vw,2.4r
 .card .tag{display:inline-block;font-size:.68rem;letter-spacing:.16em;color:#fff;background:var(--honey);border-radius:999px;padding:3px 12px;font-weight:700}
 .card[data-cat="kimochi"] .tag{background:var(--pero)}
 .card[data-cat="kurashi"] .tag{background:var(--ink-soft)}
+.card[data-cat="guide"] .tag{background:var(--honey);color:#241A14}
 .card h2{font-family:'Kiwi Maru',serif;font-weight:500;font-size:1.24rem;letter-spacing:.05em;color:var(--ink);margin:12px 0 6px;line-height:1.5}
 .card p{font-size:.9rem;color:var(--ink-soft)}
 .card .go{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--honey);font-weight:700}
@@ -108,15 +109,17 @@ footer a{color:var(--honey)}
     <button class="fchip on" data-f="all">すべて<span class="c">31</span></button>
     <button class="fchip" data-f="karada">からだ・けんこう<span class="c">10</span></button>
     <button class="fchip" data-f="kimochi">きもち・こうどう<span class="c">9</span></button>
-    <button class="fchip" data-f="kurashi">くらし<span class="c">12</span></button>
+    <button class="fchip" data-f="kurashi">くらし<span class="c">9</span></button>
+    <button class="fchip" data-f="guide">ガイド<span class="c">3</span></button>
   </div>
   <div class="season"><div class="s-h">いまの季節のおすすめ（12月）</div><a href="care-fuyu.html">フレンチブルドッグの「冬の乾燥・寒さ対策」</a><p>短毛・短頭種のフレブルは寒さと乾燥が苦手。防寒・加湿・肉球ケアを、冬本番のいまのうちに。</p></div>
 <div class="purpose">目的から探す：
-<a href="#cat-karada">具合が心配</a><a href="#cat-kimochi">気持ちが知りたい</a><a href="#cat-kurashi">毎日の暮らし</a><a href="care-bousai.html">防災の備え</a><a href="care-odekake.html">お出かけ前に</a></div>
+<a href="#cat-karada">具合が心配</a><a href="#cat-kimochi">気持ちが知りたい</a><a href="#cat-kurashi">毎日の暮らし</a><a href="care-bousai.html">防災の備え</a><a href="care-odekake.html">お出かけ前に</a><a href="#cat-guide">用品・宿を探す</a></div>
 <div class="catnav">
 <a href="#cat-karada"><span class="cn-t">からだ・けんこう（10本）</span><span class="cn-d">季節のケア、病気のサイン、長く元気にいるために。</span></a>
 <a href="#cat-kimochi"><span class="cn-t">きもち・こうどう（9本）</span><span class="cn-d">表情や仕草から気持ちを読む、こまやすみらしい読みもの。</span></a>
-<a href="#cat-kurashi"><span class="cn-t">くらし（12本）</span><span class="cn-d">お手入れ、ごはん、散歩、お留守番。毎日の暮らしのこと。</span></a>
+<a href="#cat-kurashi"><span class="cn-t">くらし（9本）</span><span class="cn-d">お手入れ、ごはん、散歩、お留守番。毎日の暮らしのこと。</span></a>
+<a href="#cat-guide"><span class="cn-t">ガイド（3本）</span><span class="cn-d">用品や宿を選ぶための、買う前・予約前の実務ガイド。</span></a>
 </div>
 <p class="cat-hint" id="cat-hint">気になるテーマから、どうぞ。</p>
 
@@ -313,7 +316,7 @@ footer a{color:var(--honey)}
     <a class="card" data-cat="kurashi" href="care-harness.html">
       <span class="thumb"><img src="img/m_hyou1.webp" alt="" loading="lazy" style="object-position:15% 55%"></span>
       <div class="body">
-        <span class="tag">くらし・おさんぽ</span>
+        <span class="tag">ガイド・おさんぽ</span>
         <h2>首輪とハーネス、どっちがいい？</h2>
         <p>鼻の短いフレブルは、首輪よりハーネス。選び方・サイズの合わせ方と、首輪の役目（鑑札・迷子札）。</p>
         <span class="go">読む →</span>
@@ -349,7 +352,7 @@ footer a{color:var(--honey)}
     <a class="card" data-cat="kurashi" href="care-odekake.html">
       <span class="thumb"><img src="img/kago.webp" alt="" loading="lazy" style="object-position:50% 35%"></span>
       <div class="body">
-        <span class="tag">くらし・おでかけ</span>
+        <span class="tag">ガイド・おでかけ</span>
         <h2>フレブルと、はじめてのおでかけ</h2>
         <p>車はクレートで固定、電車はケース込み10kgまで（JR東日本）。ドッグカフェのワクチン証明や暑さ対策も。</p>
         <span class="go">読む →</span>
@@ -373,16 +376,16 @@ footer a{color:var(--honey)}
         <span class="go">読む →</span>
       </div>
     </a>
-    <a class="card" data-cat="kurashi" href="guide-rusuban-camera.html">
+    <a class="card" id="cat-guide" data-cat="guide" href="guide-rusuban-camera.html">
       <span class="thumb"><img src="img/wait_hall.webp" alt="" loading="lazy" style="object-position:50% 40%"></span>
       <div class="body">
-        <span class="tag">くらし・おるすばん</span>
+        <span class="tag">ガイド・おるすばん</span>
         <h2>お留守番カメラ、うちは必要かな</h2>
         <p>Furboを買う前に調べたこと。2年間の総費用、サブスクの有無で変わる機能、買わなくてよい家庭まで正直に。</p>
         <span class="go">読む →</span>
       </div>
     </a>
-    <a class="card" data-cat="kurashi" href="guide-pet-travel.html">
+    <a class="card" data-cat="guide" href="guide-pet-travel.html">
       <span class="thumb"><img src="img/guide-travel-1.webp" alt="" loading="lazy" style="object-position:50% 35%"></span>
       <div class="body">
         <span class="tag">くらし・おでかけ</span>
@@ -391,7 +394,7 @@ footer a{color:var(--honey)}
         <span class="go">読む →</span>
       </div>
     </a>
-    <a class="card" data-cat="kurashi" href="guide-harness.html">
+    <a class="card" data-cat="guide" href="guide-harness.html">
       <span class="thumb"><img src="img/guide-harness-1.webp" alt="" loading="lazy" style="object-position:50% 40%"></span>
       <div class="body">
         <span class="tag">くらし・おさんぽ</span>
