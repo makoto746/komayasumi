@@ -417,13 +417,14 @@ footer a{color:var(--honey)}
   var chips=document.querySelectorAll('.fchip');
   var cards=document.querySelectorAll('.card[data-cat]');
   var hint=document.getElementById('cat-hint');
-  var labels={all:'気になるテーマから、どうぞ。',karada:'からだと健康の、まもりかた。',kimochi:'きもちと行動の、読みかた。',kurashi:'毎日のくらしと、おせわ。'};
+  var labels={all:'気になるテーマから、どうぞ。',karada:'からだと健康の、まもりかた。',kimochi:'きもちと行動の、読みかた。',kurashi:'毎日のくらしと、おせわ。',guide:'用品や宿を選ぶための、買う前・予約前のガイド。'};
   chips.forEach(function(c){
     c.addEventListener('click',function(){
       var cat=c.dataset.f;
       chips.forEach(function(x){x.classList.toggle('on',x===c);});
       cards.forEach(function(card){ card.style.display=(cat==='all'||card.dataset.cat===cat)?'':'none'; });
       if(hint) hint.textContent=labels[cat]||labels.all;
+      var box=document.getElementById('cards'); if(box) box.scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
 })();
