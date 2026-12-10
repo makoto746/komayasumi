@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ごはん、あと何日分？｜フード残量計算機｜こまやすみ。</title>
+<meta name="description" content="ドッグフードの残量と1日の給餌量から、あと何日分あるかと買い足しの目安日を計算する小さな道具です。記録はこの端末の中だけに保存されます。">
+<link rel="canonical" href="https://komayasumi.com/food-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="こまやすみ。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://komayasumi.com/food-calc.html">
+<meta property="og:title" content="ごはん、あと何日分？｜フード残量計算機｜こまやすみ。">
+<meta property="og:description" content="ドッグフードの残量と1日の給餌量から、あと何日分あるかと買い足しの目安日を計算する小さな道具です。記録はこの端末の中だけに保存されます。">
+<meta property="og:image" content="https://komayasumi.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF1DE;
+    --card:#FFFDF7;
+    --card-soft:#F3E3C6;
+    --ink:#241A14;
+    --ink-soft:#6B5B4C;
+    --brown:#624E3C;
+    --gold:#E3A63C;
+    --coral:#C96A5E;
+    --green:#788D75;
+    --green-deep:#5F7460;
+    --line:#E8D9BE;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.7;
+    font-size:16px;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px;}
+  header.site-head{text-align:center;padding:14px 0 4px;}
+  .site-name{font-size:15px;letter-spacing:.14em;color:var(--brown);font-weight:700;}
+  .site-tag{font-size:12px;color:var(--ink-soft);letter-spacing:.08em;}
+  h1{
+    font-size:26px;line-height:1.4;text-align:center;margin:14px 0 6px;font-weight:800;
+  }
+  .lead{text-align:center;color:var(--ink-soft);font-size:14px;margin:0 0 20px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    margin-bottom:16px;
+    box-shadow:0 2px 10px rgba(98,78,60,.06);
+  }
+  .card h2{font-size:17px;margin:0 0 12px;font-weight:800;}
+  .card h2 .sub{font-size:12px;color:var(--ink-soft);font-weight:400;margin-left:6px;}
+  label.field{display:block;margin-bottom:14px;}
+  label.field:last-child{margin-bottom:0;}
+  .field-name{font-size:14px;font-weight:700;display:block;margin-bottom:6px;}
+  .field-hint{font-size:12px;color:var(--ink-soft);display:block;margin-top:4px;}
+  .input-row{display:flex;align-items:center;gap:8px;}
+  input[type="number"],input[type="date"]{
+    font:inherit;font-size:18px;color:var(--ink);
+    background:#fff;border:2px solid var(--line);border-radius:12px;
+    padding:10px 12px;width:100%;min-height:52px;
+  }
+  input:focus{outline:none;border-color:var(--gold);}
+  .unit{font-size:14px;color:var(--ink-soft);white-space:nowrap;}
+  .btn{
+    display:block;width:100%;border:none;cursor:pointer;
+    font:inherit;font-weight:800;font-size:17px;
+    border-radius:999px;padding:14px 18px;min-height:56px;
+    transition:opacity .15s ease;
+  }
+  .btn:active{opacity:.75;}
+  .btn-main{background:var(--gold);color:#241A14;}
+  .btn-green{background:var(--green);color:#fff;}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:2px solid var(--line);font-size:14px;min-height:48px;}
+  .btn-row{display:flex;gap:10px;}
+  .btn-row .btn{flex:1;}
+  .result-main{
+    text-align:center;padding:8px 0 2px;
+  }
+  .result-label{font-size:13px;color:var(--ink-soft);}
+  .result-days{font-size:52px;font-weight:800;line-height:1.15;color:var(--brown);}
+  .result-days small{font-size:20px;font-weight:700;}
+  .result-grid{display:flex;gap:10px;margin-top:14px;}
+  .result-cell{
+    flex:1;background:var(--card-soft);border-radius:12px;padding:12px 8px;text-align:center;
+  }
+  .result-cell .k{font-size:12px;color:var(--ink-soft);display:block;}
+  .result-cell .v{font-size:17px;font-weight:800;display:block;margin-top:2px;}
+  .status-line{text-align:center;font-size:14px;margin:12px 0 0;}
+  .status-warn{color:var(--coral);font-weight:700;}
+  .note{
+    background:#FDF0EE;border:1px solid #EFD3CE;border-radius:12px;
+    padding:12px 14px;font-size:13px;color:#7A4A43;margin-top:14px;
+  }
+  .privacy{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:10px;}
+  .hidden{display:none !important;}
+  .koma-line{
+    text-align:center;font-size:14px;color:var(--brown);margin:18px 0 4px;
+  }
+  .error{
+    background:#FDF0EE;border:1px solid #EFD3CE;color:#8A3B32;
+    border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px;
+  }
+  footer{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:26px;}
+  footer .brand{font-size:13px;color:var(--brown);font-weight:700;letter-spacing:.1em;}
+</style>
+</head>
+<body>
+<header style="max-width:640px;margin:0 auto;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center"><a href="index.html" style="font-family:'Kiwi Maru',serif;font-weight:700;color:#241A14;text-decoration:none;font-size:1.05rem">こまやすみ。</a><a href="manabu.html" style="color:#6B5B4C;text-decoration:none;font-size:.85rem;font-weight:700">← こまと、まなぶ</a></header>
+<div class="wrap">
+
+  <header class="site-head">
+    <div class="site-name">こまやすみ。</div>
+    <div class="site-tag">つかれたら、ここへ。</div>
+  </header>
+
+  <h1>ごはん、あと何日分？</h1>
+  <p class="lead">フードの残り具合を、ざっくり見える化する小さな道具です。<br>「そろそろ買わなきゃ」を、うっかり忘れないために。</p>
+
+  <div id="errorBox" class="error hidden" role="alert"></div>
+
+  <!-- 今日の推定（保存データがあるときだけ表示） -->
+  <section id="todayCard" class="card hidden" aria-live="polite">
+    <h2>今日の推定 <span class="sub" id="todayDateLabel"></span></h2>
+    <div class="result-main">
+      <div class="result-label">今日の時点での残量（推定）</div>
+      <div class="result-days"><span id="estRemaining">–</span><small> g</small></div>
+      <div class="result-label" id="estRemainingKg"></div>
+    </div>
+    <div class="result-grid">
+      <div class="result-cell">
+        <span class="k">残り日数</span>
+        <span class="v" id="estDaysLeft">–</span>
+      </div>
+      <div class="result-cell">
+        <span class="k">なくなる目安</span>
+        <span class="v" id="estEmptyDate">–</span>
+      </div>
+      <div class="result-cell">
+        <span class="k">買い足しまで</span>
+        <span class="v" id="estMargin">–</span>
+      </div>
+    </div>
+    <p class="status-line" id="todayStatus"></p>
+    <div class="note">
+      これは、量った日から今日までの日数と、ふだんの1日量から計算した<strong>推定</strong>です。
+      実際の残量とは異なる場合があります。目安として使い、実際の残量に合わせて下の数字を修正してください。
+    </div>
+    <div style="height:14px"></div>
+    <button type="button" class="btn btn-green" id="restockBtn">買い足した（残量を足す）</button>
+    <div style="height:10px"></div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-ghost" id="editBtn">数字を直す</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn">記録をリセット</button>
+    </div>
+  </section>
+
+  <!-- 買い足し入力（買い足したボタンで表示） -->
+  <section id="restockCard" class="card hidden">
+    <h2>買い足した分を足す</h2>
+    <label class="field">
+      <span class="field-name">買い足した量</span>
+      <span class="input-row">
+        <input type="number" id="restockAmount" inputmode="decimal" min="0" step="any" placeholder="例：2000">
+        <span class="unit">g</span>
+      </span>
+      <span class="field-hint">今日の推定残量に、この量を足して記録し直します。</span>
+    </label>
+    <button type="button" class="btn btn-green" id="restockSaveBtn">足して保存する</button>
+    <div style="height:10px"></div>
+    <button type="button" class="btn btn-ghost" id="restockCancelBtn">やめる</button>
+  </section>
+
+  <!-- 入力フォーム -->
+  <section id="formCard" class="card">
+    <h2>残量を記録する</h2>
+    <label class="field">
+      <span class="field-name">いまの残量</span>
+      <span class="input-row">
+        <input type="number" id="stockInput" inputmode="decimal" min="0" step="any" placeholder="例：2400">
+        <span class="unit">g</span>
+      </span>
+      <span class="field-hint">袋ごと量った場合は、袋の重さを引いた量で大丈夫です。ざっくりで構いません。</span>
+    </label>
+    <label class="field">
+      <span class="field-name">ふだんの1日の給餌量</span>
+      <span class="input-row">
+        <input type="number" id="dailyInput" inputmode="decimal" min="0" step="any" placeholder="例：160">
+        <span class="unit">g / 日</span>
+      </span>
+      <span class="field-hint">いつもあげている量を、そのまま入れてください。この道具が量を決めることはありません。</span>
+    </label>
+    <label class="field">
+      <span class="field-name">残量を量った日</span>
+      <input type="date" id="dateInput">
+      <span class="field-hint">ふだんは今日のままで大丈夫です。前に量った分を記録するときだけ変えてください。</span>
+    </label>
+    <div style="height:16px"></div>
+    <button type="button" class="btn btn-main" id="saveBtn">計算して保存する</button>
+    <p class="privacy">記録はこの端末（ブラウザ）の中だけに保存されます。サーバーへ送られることはありません。</p>
+  </section>
+
+  <!-- 計算結果（保存直後に表示） -->
+  <section id="resultCard" class="card hidden" aria-live="polite">
+    <h2>計算結果 <span class="sub" id="resultBaseLabel"></span></h2>
+    <div class="result-main">
+      <div class="result-label">残り日数</div>
+      <div class="result-days"><span id="resDays">–</span><small> 日分</small></div>
+    </div>
+    <div class="result-grid">
+      <div class="result-cell">
+        <span class="k">なくなる目安</span>
+        <span class="v" id="resEmptyDate">–</span>
+      </div>
+      <div class="result-cell">
+        <span class="k">買い足し目安日</span>
+        <span class="v" id="resReorderDate">–</span>
+      </div>
+      <div class="result-cell">
+        <span class="k">買い足しまでの余裕</span>
+        <span class="v" id="resMargin">–</span>
+      </div>
+    </div>
+    <p class="status-line" id="resStatus"></p>
+    <div class="note">
+      買い足し目安日は「なくなる目安の日」と同じ日にしています。届くまで日数がかかる場合は、その分早めの買い足しが安心です。
+      あくまで目安なので、実際の残量を見て調整してください。
+    </div>
+  </section>
+
+  <p class="koma-line">ごはんの心配がひとつ減ると、今日が少し軽くなる。</p>
+
+  <footer>
+    <div class="brand">こまやすみ。</div>
+    <div>わんこの道具箱（試作版）</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "komayasumi_food_stock_v1";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var stockInput = $("stockInput"), dailyInput = $("dailyInput"), dateInput = $("dateInput");
+  var errorBox = $("errorBox");
+
+  function startOfDay(d){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return x; }
+  function today(){ return startOfDay(new Date()); }
+  function toISODate(d){
+    var m = ("0"+(d.getMonth()+1)).slice(-2), day = ("0"+d.getDate()).slice(-2);
+    return d.getFullYear()+"-"+m+"-"+day;
+  }
+  function fromISODate(s){
+    var p = s.split("-"); if(p.length!==3) return null;
+    return new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+  }
+  function addDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+  function diffDays(a, b){ return Math.round((startOfDay(b)-startOfDay(a))/86400000); }
+  function fmtDate(d){
+    var w = ["日","月","火","水","木","金","土"][d.getDay()];
+    return (d.getMonth()+1)+"/"+d.getDate()+"（"+w+"）";
+  }
+  function fmtNum(n){
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function kgText(g){
+    if(g >= 1000){ return "約 " + (Math.round(g/100)/10).toString().replace(".", ".") + " kg くらい"; }
+    return "";
+  }
+  function showError(msg){
+    errorBox.textContent = msg;
+    errorBox.classList.remove("hidden");
+    errorBox.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  function hideError(){ errorBox.classList.add("hidden"); }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return null;
+      var d = JSON.parse(raw);
+      if(typeof d.stock !== "number" || typeof d.daily !== "number" || !d.measuredOn) return null;
+      return d;
+    }catch(e){ return null; }
+  }
+  function save(d){
+    try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){}
+  }
+  function clear(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+  }
+
+  // 推定計算：計測日から今日までの経過日数ぶんを差し引く
+  function estimate(d){
+    var measured = fromISODate(d.measuredOn);
+    var elapsed = diffDays(measured, today());
+    if(elapsed < 0) elapsed = 0;
+    var remaining = d.stock - d.daily * elapsed;
+    return { elapsed: elapsed, remaining: remaining };
+  }
+
+  function renderToday(){
+    var d = load();
+    var card = $("todayCard");
+    if(!d){ card.classList.add("hidden"); return; }
+    var est = estimate(d);
+    var t = today();
+    $("todayDateLabel").textContent = "（" + fmtDate(t) + " 時点）";
+
+    if(est.remaining <= 0){
+      $("estRemaining").textContent = "0";
+      $("estRemainingKg").textContent = "";
+      $("estDaysLeft").textContent = "0日";
+      $("estEmptyDate").textContent = "—";
+      $("estMargin").textContent = "—";
+      $("todayStatus").innerHTML = "<span class='status-warn'>推定では、もう無くなっている計算です。実際の残量を量って、数字を入力し直してください。</span>";
+    } else {
+      var daysLeft = Math.floor(est.remaining / d.daily);
+      var emptyDate = addDays(t, daysLeft);
+      $("estRemaining").textContent = fmtNum(est.remaining);
+      $("estRemainingKg").textContent = kgText(est.remaining);
+      $("estDaysLeft").textContent = daysLeft + "日分";
+      $("estEmptyDate").textContent = fmtDate(emptyDate);
+      $("estMargin").textContent = "あと" + daysLeft + "日";
+      if(daysLeft <= 3){
+        $("todayStatus").innerHTML = "<span class='status-warn'>残りわずかの目安です。買い足しの準備をどうぞ。</span>";
+      } else if(daysLeft <= 7){
+        $("todayStatus").textContent = "そろそろ買い足しを考える頃です。";
+      } else {
+        $("todayStatus").textContent = "まだ余裕のある目安です。";
+      }
+    }
+    card.classList.remove("hidden");
+  }
+
+  function renderResult(d){
+    var measured = fromISODate(d.measuredOn);
+    var days = Math.floor(d.stock / d.daily);
+    var emptyDate = addDays(measured, days);
+    var margin = diffDays(today(), emptyDate);
+    $("resultBaseLabel").textContent = "（" + fmtDate(measured) + " の残量から計算）";
+    $("resDays").textContent = days;
+    $("resEmptyDate").textContent = fmtDate(emptyDate);
+    $("resReorderDate").textContent = fmtDate(emptyDate);
+    $("resMargin").textContent = margin >= 0 ? ("あと" + margin + "日") : "過ぎています";
+    if(days <= 0){
+      $("resStatus").innerHTML = "<span class='status-warn'>この量だと、1日分に足りない計算です。実際の残量を確認してください。</span>";
+    } else if(margin < 0){
+      $("resStatus").textContent = "量った日から日数が経っているため、なくなる目安は過ぎている計算です。今日の推定もあわせて見てください。";
+    } else if(days <= 3){
+      $("resStatus").innerHTML = "<span class='status-warn'>残りわずかの目安です。買い足しの準備をどうぞ。</span>";
+    } else {
+      $("resStatus").textContent = "保存しました。次に開いたときは、今日の時点での推定残量が表示されます。";
+    }
+    $("resultCard").classList.remove("hidden");
+  }
+
+  function fillForm(d){
+    if(!d) return;
+    stockInput.value = d.stock;
+    dailyInput.value = d.daily;
+    dateInput.value = d.measuredOn;
+  }
+
+  // 初期表示
+  dateInput.value = toISODate(new Date());
+  var existing = load();
+  if(existing){
+    fillForm(existing);
+    renderToday();
+  }
+
+  $("saveBtn").addEventListener("click", function(){
+    hideError();
+    var stock = parseFloat(stockInput.value);
+    var daily = parseFloat(dailyInput.value);
+    var dateStr = dateInput.value;
+    if(isNaN(stock) || stock < 0){ showError("「いまの残量」を数字で入れてください。"); return; }
+    if(isNaN(daily) || daily <= 0){ showError("「ふだんの1日の給餌量」は、0より大きい数字で入れてください。"); return; }
+    if(!dateStr){ showError("「残量を量った日」を選んでください。"); return; }
+    var measured = fromISODate(dateStr);
+    if(measured && diffDays(measured, today()) < 0){
+      showError("「残量を量った日」が未来の日付になっています。今日以前の日を選んでください。");
+      return;
+    }
+    var d = { stock: stock, daily: daily, measuredOn: dateStr, updatedAt: new Date().toISOString() };
+    save(d);
+    renderResult(d);
+    renderToday();
+    $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  $("editBtn").addEventListener("click", function(){
+    var d = load();
+    if(d){
+      // 編集時は「今日の推定残量」を初期値としてフォームに置き、計測日は今日にする
+      var est = estimate(d);
+      stockInput.value = Math.max(0, Math.round(est.remaining));
+      dailyInput.value = d.daily;
+      dateInput.value = toISODate(new Date());
+    }
+    $("formCard").scrollIntoView({behavior:"smooth", block:"start"});
+    stockInput.focus();
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    if(!window.confirm("保存した記録を消します。よろしいですか？")) return;
+    clear();
+    stockInput.value = ""; dailyInput.value = "";
+    dateInput.value = toISODate(new Date());
+    $("todayCard").classList.add("hidden");
+    $("resultCard").classList.add("hidden");
+    $("restockCard").classList.add("hidden");
+    hideError();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  $("restockBtn").addEventListener("click", function(){
+    $("restockCard").classList.remove("hidden");
+    $("restockCard").scrollIntoView({behavior:"smooth", block:"start"});
+    $("restockAmount").focus();
+  });
+  $("restockCancelBtn").addEventListener("click", function(){
+    $("restockCard").classList.add("hidden");
+  });
+  $("restockSaveBtn").addEventListener("click", function(){
+    hideError();
+    var d = load();
+    if(!d){ $("restockCard").classList.add("hidden"); return; }
+    var add = parseFloat($("restockAmount").value);
+    if(isNaN(add) || add <= 0){ showError("買い足した量を、0より大きい数字で入れてください。"); return; }
+    var est = estimate(d);
+    var newStock = Math.max(0, Math.round(est.remaining)) + add;
+    var nd = { stock: newStock, daily: d.daily, measuredOn: toISODate(new Date()), updatedAt: new Date().toISOString() };
+    save(nd);
+    $("restockAmount").value = "";
+    $("restockCard").classList.add("hidden");
+    fillForm(nd);
+    renderResult(nd);
+    renderToday();
+    $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+})();
+</script>
+<footer style="max-width:640px;margin:0 auto;padding:8px 20px 36px;text-align:center;color:#6B5B4C;font-size:.82rem"><div style="font-family:'Kiwi Maru',serif;font-size:1rem;color:#241A14;margin-bottom:6px">またね。</div>こま — koma | since 2025 ・ <a href="index.html" style="color:#6B5B4C">こまやすみ。</a></footer>
+</body>
+</html>
